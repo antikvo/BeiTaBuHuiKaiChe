@@ -6,8 +6,8 @@
 <meta name="theme-color" content="#090817">
 <title>贝塔不会开车</title>
 <link rel="icon" href="./star.svg">
-  <script type="module" crossorigin src="./assets/index-CdvnBQDQ.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-BhnaWwV8.css">
+  <script type="module" crossorigin src="./assets/index-BOoVcGy1.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BfQKx7Us.css">
 </head>
 <body>
 <canvas id="sky" aria-label="粒子星空，轻点聚散，左右拖动旋转"></canvas>
@@ -27,6 +27,7 @@
 </main>
 <div class="bottom chrome">
   <div class="extras">
+    <button id="zodiac" data-icon="star"><span>马走羊来 · 写实</span></button>
     <button id="treeEdit" data-icon="star" hidden>树形与颜色</button>
     <button id="paint" data-icon="paint" hidden>车漆与车贴</button>
     <button id="next" data-icon="next" hidden>换个效果</button>
@@ -48,6 +49,11 @@
     <div class="row"><button id="clear">纯粒子</button><button id="load" class="primary"></button></div>
     <output id="progress" aria-live="polite"></output>
   </section>
+  <section id="zodiacOptions">
+    <div class="pills" id="variants"></div>
+    <p class="tip">最后十秒，金马退场，星光聚成羊。自动跨年和手动播放都会使用当前选择。</p>
+    <button class="primary" id="tryCountdown">预览倒计时</button>
+  </section>
   <section id="decor">
     <h3>圣诞树形</h3><div id="forms" class="pills"></div>
     <h3>灯光颜色</h3><div id="lights" class="colors"></div>
@@ -58,9 +64,11 @@
       <label><input id="repaint" type="checkbox" checked>打散后换漆</label>
       <label>粒子密度<select id="density"><option value="0.54">轻盈</option><option value="1" selected>疏朗</option><option value="1.65">丰盈</option></select></label>
     </div>
-    <p class="tip">原色依车型素材呈现，其他配色为模拟效果</p>
+    <p class="tip">勾选后，每次散开再聚合都会换一种车漆。点色卡可指定颜色。其他配色为模拟效果。</p>
     <h3>粒子车贴</h3>
     <div class="pills" id="styles"></div>
+    <h3>车贴字体</h3>
+    <div class="faces" id="wrapFont" role="group" aria-label="车贴字体"></div>
     <label>车贴文字<input id="account" maxlength="12" value="贝塔不会开车"></label>
     <label class="upload">选择本机图片<input id="image" type="file" accept="image/png,image/jpeg,image/webp"></label>
     <div id="artoptions" hidden>
@@ -73,14 +81,15 @@
     <button id="apply" class="primary">查看车身侧面</button>
   </section>
   <section id="wish">
+    <h3>祝福字体</h3>
+    <div class="faces" id="font" role="group" aria-label="祝福字体"></div>
+    <div id="sample"></div>
     <div id="presets" class="pills"></div>
     <label>标题<input id="title" maxlength="10"></label>
     <label>祝福语<input id="line" maxlength="32"></label>
     <label>署名<input id="sign" maxlength="12" placeholder="选填"></label>
-    <label>烟花字体<select id="font"></select></label>
     <label class="check"><input id="wishCar" type="checkbox" checked>祝福语下方显示爱车</label>
     <small class="tip" id="wishHint" hidden>选车后生效，当前只播放粒子祝福。</small>
-    <div id="sample"></div>
     <div class="row"><button id="save">保存</button><button class="primary" id="preview">播放祝福</button></div>
   </section>
   <section id="hands">
