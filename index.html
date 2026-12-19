@@ -6,13 +6,13 @@
 <meta name="theme-color" content="#090817">
 <title>贝塔不会开车</title>
 <link rel="icon" href="./star.svg">
-  <script type="module" crossorigin src="./assets/index-MbZfd9R5.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-BfQKx7Us.css">
+  <script type="module" crossorigin src="./assets/index-ONvpI2wz.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index--cqywQKF.css">
 </head>
 <body>
 <canvas id="sky" aria-label="粒子星空，轻点聚散，左右拖动旋转"></canvas>
 <header class="chrome">
-  <div class="tabs"><button id="year" aria-pressed="true">跨年</button><button id="tree" aria-pressed="false">圣诞</button></div>
+  <div class="tabs"><button id="year" aria-pressed="true">跨年</button><button id="spring" aria-pressed="false">春节</button><button id="tree" aria-pressed="false">圣诞</button></div>
   <div class="tools">
     <button id="sound" data-icon="mute" aria-label="声音" aria-pressed="false"></button>
     <button id="hand" data-icon="hand" aria-label="手势互动" aria-pressed="false"></button>
@@ -29,6 +29,7 @@
   <div class="extras">
     <button id="zodiac" data-icon="star"><span>马走羊来 · 写实</span></button>
     <button id="treeEdit" data-icon="star" hidden>树形与颜色</button>
+    <label id="springToggle" class="check" hidden><input type="checkbox" id="springCar">爱车同框</label>
     <button id="paint" data-icon="paint" hidden>车漆与车贴</button>
     <button id="next" data-icon="next" hidden>换个效果</button>
   </div>
@@ -51,8 +52,8 @@
   </section>
   <section id="zodiacOptions">
     <div class="pills" id="variants"></div>
-    <p class="tip">倒数 3 秒，金马退场，星光聚成羊。选车后有 12 秒互动时间。按住车身再松手让粒子散开重聚，左右拖动转车，点空白处放烟花。</p>
-    <p class="tip">拖动旋转，按住车身再松开，粒子会回弹、散开再聚合。点空白处放烟花。</p>
+    <p class="tip" id="yearIntro">倒数 3 秒，金马退场，星光聚成羊。选车后有 12 秒互动时间。按住车身再松手让粒子散开重聚，左右拖动转车，点空白处放烟花。</p>
+    <p class="tip" id="springIntro" hidden>除夕夜 23:59:55，年鼓敲响，五福倒数。正月初一零点，金羊踏云而来。轻点夜空放飞祈愿灯，选车后可按压换漆、拖动赏车。</p>
     <button class="primary" id="tryCountdown">预览倒计时</button>
   </section>
   <section id="decor">
