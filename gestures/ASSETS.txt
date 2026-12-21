@@ -4,8 +4,9 @@ https://github.com/google-ai-edge/mediapipe
 
 The unmodified module loader, WebAssembly binary, LICENSE.txt and NOTICE.txt
 come from @mediapipe/tasks-vision 1.4.0. The worker uses the same version.
-This application runs inference locally. It restricts worker fetches to its
-own packaged assets, including blocking outbound usage metrics.
+Inference runs locally. Only the published Pages site may also download the
+model and WASM from a mirror with SHA-256 verification and same-origin fallback.
+The worker blocks outbound usage metrics. No camera frames are uploaded.
 
 Gesture Recognizer, float16, v1
 Copyright The MediaPipe Authors, Apache License 2.0

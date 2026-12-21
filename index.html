@@ -6,8 +6,8 @@
 <meta name="theme-color" content="#090817">
 <title>贝塔不会开车</title>
 <link rel="icon" href="./star.svg">
-  <script type="module" crossorigin src="./assets/index-DIesX0xM.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-CiwEF-wt.css">
+  <script type="module" crossorigin src="./assets/index-CNe-rHx0.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CtsP_nfd.css">
 </head>
 <body>
 <canvas id="sky" aria-label="粒子星空，轻点聚散，左右拖动旋转，上下拖动调整俯仰"></canvas>
@@ -51,6 +51,12 @@
   <button id="treeReset">复位</button>
   <button class="primary" id="treeDone">完成</button>
 </nav>
+<aside id="cameraPreview" aria-label="摄像头预览，可拖动" hidden>
+  <video id="cameraVideo" muted playsinline disablepictureinpicture></video>
+  <span id="previewState"></span>
+  <button id="closePreview" data-icon="close" aria-label="关闭预览，保留手势识别"></button>
+</aside>
+<output id="gestureHint" role="status" aria-live="polite" hidden></output>
 <dialog id="sheet">
   <div class="bar"><h2></h2><button id="close" data-icon="close" aria-label="关闭"></button></div>
   <section id="choose">
@@ -142,9 +148,18 @@
     <div class="row"><button id="save">保存</button><button class="primary" id="preview">播放祝福</button></div>
   </section>
   <section id="hands">
-    <p>张开手掌散开，握拳聚合，比 V 播放节日演出。伸出食指左右移动可转动车身。</p>
-    <p class="tip">开启时使用前摄，首次加载约 23.5 MB 识别资源。画面在本机处理。关闭或切到后台时停止摄像头。</p>
+    <div class="gestureGuide">
+      <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 13V5a1.5 1.5 0 0 1 3 0v6-8a1.5 1.5 0 0 1 3 0v8-7a1.5 1.5 0 0 1 3 0v8-5a1.5 1.5 0 0 1 3 0v8a7 7 0 0 1-13 4l-4-7q0-3 3-1l2 3"/></svg><strong>张掌</strong>散开粒子</div>
+      <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V7a2 2 0 0 1 4 0v2-4a2 2 0 0 1 4 0v4-3a2 2 0 0 1 4 0v4-2a2 2 0 0 1 4 0v5c0 3-1 4-3 6v2H7v-2c-3-2-4-5-4-7a2 2 0 0 1 2-2h7c1 3-2 4-5 4m9-5v2a2 2 0 0 0 4 0m-4-1a2 2 0 0 1-4 0"/></svg><strong>握拳</strong>重新聚拢</div>
+      <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12 3 4a1.6 1.6 0 0 1 3-1l4 8 3-8a1.6 1.6 0 0 1 3 1l-2 6q3-2 3 2 3-2 3 2v2a7 7 0 0 1-7 6h-2a7 7 0 0 1-7-6v-2q0-2 2-2h6q1 4-4 4m6-6v4q1 3 3 0v-2m0 2q2 3 3 0"/></svg><strong>比 V</strong>播放演出</div>
+    </div>
+    <p class="tip">食指左右移动可旋转视角。拇指和食指先捏合，再调整间距可缩放画面。</p>
+    <label class="gestureSwitch">摄像头预览<input id="previewToggle" type="checkbox" role="switch" autocomplete="off"></label>
+    <label class="gestureSwitch">识别提示<input id="hintToggle" type="checkbox" role="switch" checked></label>
+    <p class="tip">使用前置摄像头，画面仅在本机处理。切到后台自动关闭。预览窗可拖动，点右上角 × 只关闭预览。</p>
+    <output id="cameraStatus"></output>
     <button id="camera" class="primary">开启手势</button>
+    <button id="stopCamera" hidden>关闭手势与摄像头</button>
   </section>
 </dialog>
 <div id="error" hidden>此浏览器未能启动 3D 场景，请使用支持 WebGL 2 的浏览器打开。</div>
