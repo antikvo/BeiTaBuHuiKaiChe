@@ -6,8 +6,8 @@
 <meta name="theme-color" content="#090817">
 <title>贝塔不会开车</title>
 <link rel="icon" href="./star.svg">
-  <script type="module" crossorigin src="./assets/index-BwR15sqR.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-NTk4HHmI.css">
+  <script type="module" crossorigin src="./assets/index-DIesX0xM.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CiwEF-wt.css">
 </head>
 <body>
 <canvas id="sky" aria-label="粒子星空，轻点聚散，左右拖动旋转，上下拖动调整俯仰"></canvas>
@@ -17,6 +17,10 @@
     <button id="sound" data-icon="mute" aria-label="声音" aria-pressed="false"></button>
     <button id="hand" data-icon="hand" aria-label="手势互动" aria-pressed="false"></button>
     <button id="wide" data-icon="wide" aria-label="全屏" aria-pressed="false"></button>
+    <button id="resetZoom" title="恢复原始大小" aria-label="恢复原始大小" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg>
+      <span>1×</span>
+    </button>
   </div>
 </header>
 <main>
@@ -30,7 +34,7 @@
     <button id="zodiac" data-icon="star"><span>马走羊来 · 写实</span></button>
     <button id="treeEdit" data-icon="star" hidden>树形与位置</button>
     <label id="springToggle" class="check" hidden><input type="checkbox" id="springCar">爱车同框</label>
-    <button id="paint" data-icon="paint" hidden>车漆与车贴</button>
+    <button id="paint" data-icon="paint" hidden>车身设置</button>
     <button id="next" data-icon="next" hidden>换个效果</button>
   </div>
   <nav>
@@ -83,12 +87,32 @@
     <small class="tip">横竖屏、单树和爱车同框分别记住位置。宽屏把树移到另一侧，爱车会自动让位。</small>
   </section>
   <section id="paintbox">
+    <h3>点按车身</h3>
+    <div id="tapModes" role="group" aria-label="点按车身">
+      <button id="tapBurst" aria-pressed="true">
+        <svg viewBox="0 0 32 24" aria-hidden="true">
+          <path d="M16 1v5m0 12v5M5 12h5m12 0h5M8 4l4 4m8 8 4 4M8 20l4-4m8-8 4-4"/>
+          <path stroke-width="2.8" d="M3 7h.1M28 17h.1M22 2h.1M10 22h.1M16 12h.1"/>
+        </svg>
+        <strong>打散再聚拢</strong>
+        <small>随机特效后自动聚回</small>
+      </button>
+      <button id="tapPaint" aria-pressed="false">
+        <svg viewBox="0 0 32 24" aria-hidden="true">
+          <path d="M7 17a9 9 0 0 1 10-13m-3-3 3 3-4 3M25 7a9 9 0 0 1-10 13m3 3-3-3 4-3"/>
+          <circle cx="13" cy="12" r="3.2" stroke="none" fill="#bc91ec"/>
+          <circle cx="20" cy="12" r="3.2" stroke="none" fill="#f28375"/>
+        </svg>
+        <strong>直接打散换色</strong>
+        <small>只散开车身，原地换漆</small>
+      </button>
+    </div>
     <h3 id="paintname"></h3><div id="paints" class="colors"></div>
     <div class="paint-options">
       <label><input id="repaint" type="checkbox" checked>打散后换漆</label>
       <label>粒子密度<select id="density"><option value="0.54">轻盈</option><option value="1" selected>疏朗</option><option value="1.65">丰盈</option></select></label>
     </div>
-    <p class="tip">勾选后，每次散开再聚合都会换一种车漆。点色卡可指定颜色。其他配色为模拟效果。</p>
+    <p class="tip">勾选后，普通聚拢也会换漆。直接换色始终生效。点色卡可指定车漆。</p>
     <h3>粒子车贴</h3>
     <div class="pills" id="styles"></div>
     <h3>车贴字体</h3>
