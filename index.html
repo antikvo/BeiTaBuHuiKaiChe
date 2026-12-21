@@ -6,8 +6,8 @@
 <meta name="theme-color" content="#090817">
 <title>贝塔不会开车</title>
 <link rel="icon" href="./star.svg">
-  <script type="module" crossorigin src="./assets/index-BpHXl0dB.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-MintprxQ.css">
+  <script type="module" crossorigin src="./assets/index-BfhsiSYu.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CMZeljtd.css">
 </head>
 <body>
 <canvas id="sky" aria-label="粒子星空，轻点聚散，左右拖动旋转，上下拖动调整俯仰"></canvas>
@@ -66,6 +66,8 @@
       <button id="realCar" aria-pressed="false">真车模式</button>
     </div>
     <p class="tip" id="modeHint"></p>
+    <label class="gestureSwitch">车机流畅模式<input type="checkbox" id="smoothMode" aria-describedby="smoothHint"></label>
+    <p class="tip" id="smoothHint">自动适配屏幕。仍有卡顿时开启，可减少粒子和倒影。</p>
     <div id="brands" class="pills"></div>
     <div id="cars"></div>
     <div class="row"><button id="clear">纯粒子</button><button id="load" class="primary"></button></div>
@@ -88,10 +90,15 @@
     <button class="primary" id="springTypePreview">预览迎春倒数</button>
   </section>
   <section id="decor">
+    <label class="gestureSwitch">显示圣诞树<input type="checkbox" id="showTree" checked></label>
+    <label class="gestureSwitch">显示「圣诞星夜」标题<input type="checkbox" id="showTreeTitle" checked></label>
+    <p class="tip" id="treeOff" hidden>隐藏树后爱车居中。重新打开会恢复原来的树形、颜色和位置。</p>
+    <div id="treeSettings">
     <h3>圣诞树形</h3><div id="forms" class="pills"></div>
     <h3>灯光颜色</h3><div id="lights" class="colors"></div>
     <button id="moveTree" class="primary">调整树位</button>
     <small class="tip">横竖屏、单树和爱车同框分别记住位置。宽屏把树移到另一侧，爱车会自动让位。</small>
+    </div>
   </section>
   <section id="paintbox">
     <h3>点按车身</h3>
